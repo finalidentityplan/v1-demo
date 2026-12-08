@@ -1,0 +1,16 @@
+Final Identity Plan v1 - browser demo
+Copyright 2026 Final Identity Plan contributors
+
+This product is licensed under the Apache License, Version 2.0.
+
+Embedded third-party assets and code:
+
+- wasm/fip1-core.wasm, wasm/fip1-core.js
+  Built from v1-core-reference-implementation (Apache-2.0) with Emscripten.
+- wasm/fip1-paper.wasm
+  Built from v1-shell-paper-generator (Apache-2.0) with wasm32-unknown-unknown.
+  It embeds Noto Sans CJK SC Regular/Bold (SIL OFL 1.1, Copyright 2014-2021 Adobe)
+  and DejaVu Sans Mono (Bitstream Vera license), subset to the characters listed in
+  tools/charset.txt. Subsetting does not change rendering.
+- H icons
+  Not embedded: loaded at runtime from v1-shell-icons-spec (CC0 1.0).

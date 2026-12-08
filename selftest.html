@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>selftest</title>
+<body style="font:13px ui-monospace,monospace;padding:20px;white-space:pre-wrap">
+<div id="log">running…</div>
+<script src="wasm/fip1-core.js"></script>
+<script src="fip1.js"></script>
+<script>
+const log = [];
+const ok = (name, cond, extra = '') => log.push(`${cond ? 'PASS' : 'FAIL'}  ${name}  ${extra}`);
+(async () => {
+  try {
+    await FIP1.init();
+    const id = FIP1.identityFromEntropy(new Uint8Array(35));
+    const phrase = FIP1.exportPhrase(id);
+    ok('K=0 phrase', phrase[0] === 'access' && phrase[43] === 'joy', phrase[0] + '…' + phrase[43]);
+
+    const cert = FIP1.certCreate(id, 1767225600, 1798761600, [
+      { prefix: 'NM', value: 'Alice' },
+      { prefix: 'UR', value: 'https://example.com/final-identity-plan' },
+      { prefix: 'DS', value: 'core reference test vector' },
+    ]);
+    const raw = FIP1.certExport(cert);
+    const info = FIP1.certInfo(cert);
+    ok('certificate length', raw.length === 489, raw.length);
+    ok('H matches vector', FIP1.hex(info.H).startsWith('5aaf63bd3de8c07fd36a33d61eefbfae'), FIP1.hex(info.H).slice(0, 16));
+
+    const data = FIP1.enc('hello');
+    const t0 = performance.now();
+    const pkg = FIP1.signActive(id, cert, data);
+    const signMs = performance.now() - t0;
+    ok('active package length', pkg.length === 119432, pkg.length);
+    const good = FIP1.verifyActive(cert, data, pkg);
+    ok('verify active', good.status === 0 && good.valid === true, 'status ' + good.status);
+    const tamperedSig = pkg.slice(); tamperedSig[300] ^= 0xff;
+    const badSig = FIP1.verifyActive(cert, data, tamperedSig);
+    ok('reject tampered signature', badSig.status === 0 && badSig.valid === false, 'status ' + badSig.status);
+    const wrongData = FIP1.verifyActive(cert, FIP1.enc('hell0'), pkg);
+    ok('reject wrong data (FORMAT)', wrongData.status === 2 && wrongData.valid === false, 'status ' + wrongData.status);
+
+    const nonce = new Uint8Array(32).fill(0x42);
+    const cpkg = FIP1.respondChallenge(id, cert, nonce);
+    ok('challenge package length', cpkg.length === 119368, cpkg.length);
+    const cgood = FIP1.verifyChallenge(cert, nonce, cpkg);
+    ok('verify challenge', cgood.status === 0 && cgood.valid === true, 'status ' + cgood.status);
+    const cwrong = FIP1.verifyChallenge(cert, new Uint8Array(32), cpkg);
+    ok('reject wrong nonce (FORMAT)', cwrong.status === 2 && cwrong.valid === false, 'status ' + cwrong.status);
+    const ctamper = cpkg.slice(); ctamper[400] ^= 0xff;
+    const cbad = FIP1.verifyChallenge(cert, nonce, ctamper);
+    ok('reject tampered challenge sig', cbad.status === 0 && cbad.valid === false, 'status ' + cbad.status);
+
+    const b32 = FIP1.b32encode(raw);
+    ok('base32 roundtrip', FIP1.hex(FIP1.b32decode(b32)) === FIP1.hex(raw), b32.length + ' chars');
+
+    const t1 = performance.now();
+    const png = await FIP1.renderPaper(raw, 0);
+    ok('paper png', png.length > 100000 && png[0] === 0x89, png.length + ' B, ' + Math.round(performance.now() - t1) + ' ms');
+    log.push(`sign ${Math.round(signMs)} ms`);
+  } catch (e) {
+    log.push('ERROR ' + ((e && e.stack) || e));
+  }
+  const text = log.join('\n');
+  document.getElementById('log').textContent = text;
+  try { await fetch('/selftest-result', { method: 'POST', body: text }); } catch (e) {}
+})();
+</script>
