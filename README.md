@@ -30,8 +30,8 @@ renderer takes about 1 s after its 6 MB module is downloaded.
 The page opens with only the 17 KB core module. The distribution-letter module
 is fetched the first time you generate a letter, with a visible progress state.
 
-The interface is bilingual: use the 中文 / EN switch in the header, or link
-directly with `?lang=zh` or `?lang=en`.
+The interface is bilingual and opens in English; use the 中文 / EN switch in
+the header, or link directly with `?lang=zh` or `?lang=en`.
 
 ## Files
 

@@ -208,7 +208,7 @@ const I18N = {
   },
 };
 
-let LANG = localStorage.getItem('fip1.lang') || 'zh';
+let LANG = localStorage.getItem('fip1.lang') || 'en';
 {
   const q = new URLSearchParams(location.search).get('lang');
   if (q === 'zh' || q === 'en') LANG = q;   // deep link: /?lang=en
