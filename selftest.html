@@ -38,17 +38,6 @@ const ok = (name, cond, extra = '') => log.push(`${cond ? 'PASS' : 'FAIL'}  ${na
     const wrongData = FIP1.verifyActive(cert, FIP1.enc('hell0'), pkg);
     ok('reject wrong data (FORMAT)', wrongData.status === 2 && wrongData.valid === false, 'status ' + wrongData.status);
 
-    const nonce = new Uint8Array(32).fill(0x42);
-    const cpkg = FIP1.respondChallenge(id, cert, nonce);
-    ok('challenge package length', cpkg.length === 119368, cpkg.length);
-    const cgood = FIP1.verifyChallenge(cert, nonce, cpkg);
-    ok('verify challenge', cgood.status === 0 && cgood.valid === true, 'status ' + cgood.status);
-    const cwrong = FIP1.verifyChallenge(cert, new Uint8Array(32), cpkg);
-    ok('reject wrong nonce (FORMAT)', cwrong.status === 2 && cwrong.valid === false, 'status ' + cwrong.status);
-    const ctamper = cpkg.slice(); ctamper[400] ^= 0xff;
-    const cbad = FIP1.verifyChallenge(cert, nonce, ctamper);
-    ok('reject tampered challenge sig', cbad.status === 0 && cbad.valid === false, 'status ' + cbad.status);
-
     const b32 = FIP1.b32encode(raw);
     ok('base32 roundtrip', FIP1.hex(FIP1.b32decode(b32)) === FIP1.hex(raw), b32.length + ' chars');
 

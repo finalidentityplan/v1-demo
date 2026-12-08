@@ -31,7 +31,7 @@ fetch "$CORE_REPO" "$CORE_REF" "$WORK/core"
 fetch "$PAPER_REPO" "$PAPER_REF" "$WORK/paper"
 
 echo "==> core wasm (C11 + emscripten)"
-EXPORTS='["_fip1_identity_create","_fip1_identity_destroy","_fip1_identity_export_entropy","_fip1_identity_export_mnemonic","_fip1_identity_import_entropy","_fip1_identity_import_mnemonic","_fip1_identity_respond","_fip1_identity_sign","_fip1_certificate_create","_fip1_certificate_destroy","_fip1_certificate_export","_fip1_certificate_get_info","_fip1_certificate_import","_fip1_certificate_metadata_at","_fip1_certificate_metadata_count","_fip1_certificate_verify_challenge","_fip1_certificate_verify_signature","_malloc","_free"]'
+EXPORTS='["_fip1_identity_create","_fip1_identity_destroy","_fip1_identity_export_entropy","_fip1_identity_export_mnemonic","_fip1_identity_import_entropy","_fip1_identity_import_mnemonic","_fip1_identity_sign","_fip1_certificate_create","_fip1_certificate_destroy","_fip1_certificate_export","_fip1_certificate_get_info","_fip1_certificate_import","_fip1_certificate_metadata_at","_fip1_certificate_metadata_count","_fip1_certificate_verify_signature","_malloc","_free"]'
 emcc -O2 \
     "$WORK/core/src/fip1.c" \
     "$WORK/core/backend/slh_kdf.c" "$WORK/core/backend/secure_mem.c" \

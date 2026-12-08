@@ -16,7 +16,7 @@ const FIP1 = (() => {
     ENTROPY: 35, WORDS: 44, WORD_BYTES: 16,
     PK_SET: 256, MULTIHASH: 128, SIG_SET: 119168,
     CERT_BASE: 410, CERT_MAX: 922,
-    ACTIVE: 119432, CHALLENGE: 119368, NONCE: 32, R: 32,
+    ACTIVE: 119432,
   };
   const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   const STATUS = ['OK', 'ARG', 'FORMAT', 'CHECKSUM', 'HASH', 'SIGNATURE', 'RNG', 'NOMEM', 'UNSUPPORTED'];
@@ -247,24 +247,6 @@ const FIP1 = (() => {
     free(dp); free(pp); free(vp);
     return { valid, status: st };
   }
-  function respondChallenge(identity, cert, nonce) {
-    if (nonce.length !== C.NONCE) throw new Error('nonce 必须是 32 字节');
-    const np = put(nonce), pkg = alloc(C.CHALLENGE), lenp = alloc(4);
-    const st = core._fip1_identity_respond(identity, cert, np, pkg, C.CHALLENGE, lenp);
-    const len = rd32(lenp);
-    const out = get(pkg, len);
-    free(np); free(pkg); free(lenp);
-    if (st !== 0) throw new Error('respond: ' + statusName(st));
-    return out;
-  }
-  function verifyChallenge(cert, nonce, pkgBytes) {
-    const np = put(nonce), pp = put(pkgBytes), vp = alloc(4);
-    const st = core._fip1_certificate_verify_challenge(cert, np, pp, pkgBytes.length, vp);
-    const valid = u8()[vp] !== 0;
-    free(np); free(pp); free(vp);
-    return { valid, status: st };
-  }
-
   /* ---------- paper ---------- */
   async function renderPaper(certBytes, lang) {
     const e = await loadPaper();
@@ -291,7 +273,7 @@ const FIP1 = (() => {
     identityCreate, identityFromEntropy, identityFromPhrase, destroyIdentity,
     exportPhrase, exportEntropy,
     certCreate, certImport, certExport, certInfo, metadataList, destroyCert,
-    signActive, verifyActive, respondChallenge, verifyChallenge,
+    signActive, verifyActive,
     renderPaper,
   };
 })();

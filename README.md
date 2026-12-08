@@ -20,7 +20,6 @@ wasm/fip1-paper.wasm       certificate -> A4 PNG, Rust shell generator (6.0 MB)
 | Identity | create a random identity; import a 44-word mnemonic; import a 35-byte root secret; reveal either |
 | Certificate | choose validity and metadata; create; import from Base32 or hex; export Base32 or raw bytes; keep a local certificate store |
 | Active signature | sign UTF-8 text or a file; verify a downloaded package against the loaded certificate |
-| Challenge response | generate a 32-byte nonce; respond; verify a response package |
 | Distribution letter | render the A4 300 DPI certificate as PNG, in mixed / English / Chinese (the 6 MB module downloads on first use) |
 | H icons | render the two 8×8 icon grids from the certificate H field |
 
@@ -65,8 +64,6 @@ prints PASS/FAIL:
 - signing produces 119,432 bytes, verification accepts it, and a flipped
   signature byte is rejected;
 - signing different data is rejected as `FORMAT` (the `m` field no longer matches);
-- challenge packages are 119,368 bytes, wrong nonces are rejected, tampered
-  signatures are rejected;
 - Base32 round-trips;
 - the paper renderer produces a PNG.
 

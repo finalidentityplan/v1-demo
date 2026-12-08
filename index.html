@@ -90,27 +90,8 @@
     <div id="verify-out" class="out"></div>
   </section>
 
-  <section class="card" id="sec-challenge">
-    <h2 data-i18n="cha.title">4. 挑战响应 / Challenge-response</h2>
-    <p class="hint" data-i18n="cha.hint">验证方给 32 字节 nonce，签名方生成 32 字节 r，双方都不知道对方会选什么。</p>
-    <div class="row">
-      <button id="btn-gen-nonce" data-i18n="cha.genNonce">生成 nonce</button>
-      <input id="inp-chal-nonce" type="text" spellcheck="false" data-i18n-ph="cha.noncePh">
-    </div>
-    <div class="row">
-      <button id="btn-respond" data-i18n="cha.respond">响应挑战</button>
-      <button id="btn-download-chal" data-i18n="cha.download">下载响应包</button>
-    </div>
-    <div id="chal-out" class="out mono"></div>
-    <div class="row">
-      <input id="inp-verify-chal" type="file" accept=".bin">
-      <button id="btn-verify-chal" data-i18n="cha.verify">验证响应包</button>
-    </div>
-    <div id="chal-verify-out" class="out"></div>
-  </section>
-
   <section class="card" id="sec-paper">
-    <h2 data-i18n="paper.title">5. 公钥分发函 / Distribution letter</h2>
+    <h2 data-i18n="paper.title">4. 公钥分发函 / Distribution letter</h2>
     <p class="hint" data-i18n="paper.hint">由 Rust 编译的 fip1-paper.wasm 渲染，A4 300 DPI，2480 × 3508。首次使用时才下载该模块。</p>
     <div class="row">
       <label><span data-i18n="paper.lang">语言</span>
@@ -127,7 +108,7 @@
   </section>
 
   <section class="card" id="sec-icons">
-    <h2 data-i18n="icons.title">6. 公钥哈希图标 / H icons</h2>
+    <h2 data-i18n="icons.title">5. 公钥哈希图标 / H icons</h2>
     <p class="hint" data-i18n="icons.hint">H 的前 64 字节和后 64 字节各映射成 8×8 图标阵列，用于纸面与电脑带外比对。图标资产直接引用规范仓库。</p>
     <div class="row"><button id="btn-icons" data-i18n="icons.show">显示两幅图标阵列</button></div>
     <div id="icons-out" class="icons-wrap"></div>

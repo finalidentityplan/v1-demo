@@ -68,19 +68,7 @@ const I18N = {
     'sign.valid': '签名有效 ✅',
     'sign.invalid': '签名无效 ❌（签名被篡改）',
 
-    'cha.title': '4. 挑战响应 / Challenge-response',
-    'cha.hint': '验证方给 32 字节 nonce，签名方生成 32 字节 r，双方都不知道对方会选什么。',
-    'cha.genNonce': '生成 nonce',
-    'cha.noncePh': '或粘贴 64 个 hex 字符的 nonce',
-    'cha.respond': '响应挑战',
-    'cha.download': '下载响应包',
-    'cha.verify': '验证响应包',
-    'cha.responding': '签名中（十几秒）…',
-    'cha.ok': '响应已生成（{0} 字节）\n前缀 {1}',
-    'cha.valid': '响应有效 ✅',
-    'cha.invalid': '响应无效 ❌（签名被篡改）',
-
-    'paper.title': '5. 公钥分发函 / Distribution letter',
+    'paper.title': '4. 公钥分发函 / Distribution letter',
     'paper.hint': '由 Rust 编译的 fip1-paper.wasm 渲染，A4 300 DPI，2480 × 3508。首次使用时才下载该模块。',
     'paper.lang': '语言',
     'paper.langMixed': '中英混合',
@@ -91,7 +79,7 @@ const I18N = {
     'paper.downloading': '正在下载分发函模块（约 6 MB）…',
     'paper.rendering': '渲染中…',
 
-    'icons.title': '6. 公钥哈希图标 / H icons',
+    'icons.title': '5. 公钥哈希图标 / H icons',
     'icons.hint': 'H 的前 64 字节和后 64 字节各映射成 8×8 图标阵列，用于纸面与电脑带外比对。图标资产直接引用规范仓库。',
     'icons.show': '显示两幅图标阵列',
 
@@ -106,7 +94,6 @@ const I18N = {
     'err.badPrefix': '元数据前缀必须是两个大写字母：{0}',
     'err.emptyValue': '元数据 {0} 的值为空。',
     'err.rejected': '已拒绝：{0}（数据与包内 m 不一致，或证书不匹配）',
-    'err.rejectedNonce': '已拒绝：{0}（nonce 与包内不一致，或证书不匹配）',
   },
   en: {
     'page.title': 'Final Identity Plan · Demo',
@@ -166,19 +153,7 @@ const I18N = {
     'sign.valid': 'Signature is valid ✅',
     'sign.invalid': 'Signature is invalid ❌ (signature bytes were altered)',
 
-    'cha.title': '4. Challenge-response',
-    'cha.hint': 'The verifier sends a 32-byte nonce; the signer generates a 32-byte r; neither party can predict the other.',
-    'cha.genNonce': 'Generate nonce',
-    'cha.noncePh': 'or paste a 64-character hex nonce',
-    'cha.respond': 'Respond',
-    'cha.download': 'Download response',
-    'cha.verify': 'Verify response',
-    'cha.responding': 'Signing (about ten seconds)…',
-    'cha.ok': 'Response ready ({0} bytes)\nPrefix {1}',
-    'cha.valid': 'Response is valid ✅',
-    'cha.invalid': 'Response is invalid ❌ (signature bytes were altered)',
-
-    'paper.title': '5. Public Key Distribution Letter',
+    'paper.title': '4. Public Key Distribution Letter',
     'paper.hint': 'Rendered by fip1-paper.wasm (Rust), A4 at 300 DPI, 2480 × 3508. The module is downloaded the first time you generate one.',
     'paper.lang': 'Language',
     'paper.langMixed': 'Mixed',
@@ -189,7 +164,7 @@ const I18N = {
     'paper.downloading': 'Downloading the letter module (~6 MB)…',
     'paper.rendering': 'Rendering…',
 
-    'icons.title': '6. Public-key hash icons',
+    'icons.title': '5. Public-key hash icons',
     'icons.hint': 'The first and second 64 bytes of H each map to an 8×8 icon grid, for out-of-band comparison with the printed letter. Assets are referenced from the specification repository.',
     'icons.show': 'Show both icon grids',
 
@@ -204,7 +179,6 @@ const I18N = {
     'err.badPrefix': 'Metadata prefix must be two uppercase letters: {0}',
     'err.emptyValue': 'Metadata {0} has an empty value.',
     'err.rejected': 'Rejected: {0} (the data does not match the package m field, or the certificate differs)',
-    'err.rejectedNonce': 'Rejected: {0} (the nonce does not match the package, or the certificate differs)',
   },
 };
 
@@ -221,7 +195,7 @@ function t(key, ...args) {
 
 const S = {
   identity: 0, cert: 0, certRaw: null,
-  sig: null, chal: null, certs: [],
+  sig: null, certs: [],
   dataFile: null, dataName: '', boot: 'loading',
 };
 
@@ -507,28 +481,6 @@ $('btn-verify').onclick = () => busy($('btn-verify'), t('sign.verifying'), async
     if (r.status !== 0) throw new Error(t('err.rejected', FIP1.statusName(r.status)));
     show('verify-out', r.valid ? t('sign.valid') : t('sign.invalid'), r.valid ? 'ok' : 'bad');
   } catch (e) { show('verify-out', e.message, 'bad'); }
-});
-
-/* ---------- wiring: challenge ---------- */
-$('btn-gen-nonce').onclick = () => {
-  $('inp-chal-nonce').value = hex(crypto.getRandomValues(new Uint8Array(32)));
-};
-$('btn-respond').onclick = () => busy($('btn-respond'), t('cha.responding'), async () => {
-  try {
-    if (!S.identity || !S.cert) throw new Error(t('err.needBoth'));
-    const pkg = FIP1.respondChallenge(S.identity, S.cert, unhex($('inp-chal-nonce').value));
-    S.chal = pkg;
-    show('chal-out', t('cha.ok', pkg.length, dec(pkg.slice(0, 8))));
-  } catch (e) { show('chal-out', e.message, 'bad'); }
-});
-$('btn-download-chal').onclick = () => { if (S.chal) download('challenge-package.bin', S.chal); };
-$('btn-verify-chal').onclick = () => busy($('btn-verify-chal'), t('sign.verifying'), async () => {
-  try {
-    if (!S.cert) throw new Error(t('err.needCert'));
-    const r = FIP1.verifyChallenge(S.cert, unhex($('inp-chal-nonce').value), await readFileInput($('inp-verify-chal')));
-    if (r.status !== 0) throw new Error(t('err.rejectedNonce', FIP1.statusName(r.status)));
-    show('chal-verify-out', r.valid ? t('cha.valid') : t('cha.invalid'), r.valid ? 'ok' : 'bad');
-  } catch (e) { show('chal-verify-out', e.message, 'bad'); }
 });
 
 /* ---------- wiring: paper ---------- */
