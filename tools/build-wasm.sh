@@ -24,6 +24,8 @@ fetch() { # url ref dest
     git -C "$3" remote add origin "$1"
     git -C "$3" fetch -q --depth 1 origin "$2"
     git -C "$3" checkout -q FETCH_HEAD
+    # the paper generator consumes the icons through a submodule
+    git -C "$3" -c protocol.file.allow=always submodule update --init --recursive -q
 }
 
 echo "==> fetching sources"
