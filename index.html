@@ -3,134 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>最终身份计划 · 演示 / Final Identity Plan · Demo</title>
+<title data-i18n="page.title">最终身份计划 · 演示</title>
 <link rel="stylesheet" href="app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131311'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='23' fill='%23f4f0e6'%3EFI%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <header class="head">
   <div class="brand">
-    <span class="cn">最终身份计划 · 演示</span>
-    <span class="en">FINAL IDENTITY PLAN · DEMO</span>
+    <span class="cn" data-i18n="brand.cn">最终身份计划 · 演示</span>
+    <span class="en" data-i18n="brand.en">FINAL IDENTITY PLAN · DEMO</span>
   </div>
-  <div class="links">
-    <a href="https://finalidentityplan.org/" target="_blank" rel="noopener">官网 / Homepage</a>
-    <a href="https://github.com/finalidentityplan/v1-core-spec" target="_blank" rel="noopener">核心规范</a>
-    <a href="https://github.com/finalidentityplan/v1-core-reference-implementation" target="_blank" rel="noopener">参考实现</a>
+  <div class="tools">
+    <button id="lang-zh" class="lang" type="button">中文</button>
+    <button id="lang-en" class="lang" type="button">EN</button>
+    <a class="home" href="https://finalidentityplan.org/" target="_blank" rel="noopener"
+       data-i18n="header.home">官网</a>
   </div>
 </header>
 
-<p class="banner" id="boot">正在加载两个 WebAssembly 模块…</p>
+<p class="banner" id="boot" data-i18n="boot.loading">正在加载核心 wasm…</p>
 
 <main>
   <section class="card" id="sec-identity">
-    <h2>1. 身份 / Identity</h2>
-    <p class="hint">根秘密 <code>K</code> 为 35 字节（280 bit），可编码为 44 个 BIP39 单词。四组私钥由 <code>K</code> 确定性派生，不存储。</p>
+    <h2 data-i18n="id.title">1. 身份 / Identity</h2>
+    <p class="hint" data-i18n="id.hint">根秘密 K 为 35 字节（280 bit），可编码为 44 个 BIP39 单词。四组私钥由 K 确定性派生，不存储。</p>
     <div class="row">
-      <button id="btn-create">新建随机身份</button>
-      <button id="btn-show-phrase">显示 44 词</button>
-      <button id="btn-show-entropy">显示 K (hex)</button>
-      <button id="btn-forget" class="danger">忘记身份</button>
+      <button id="btn-create" data-i18n="id.create">新建随机身份</button>
+      <button id="btn-show-phrase" data-i18n="id.showPhrase">显示 44 词</button>
+      <button id="btn-show-entropy" data-i18n="id.showK">显示 K</button>
+      <button id="btn-forget" class="danger" data-i18n="id.forget">忘记身份</button>
     </div>
     <div class="row">
-      <input id="inp-phrase" type="text" placeholder="导入助记词：44 个单词，用空格分隔" spellcheck="false">
-      <button id="btn-import-phrase">导入</button>
+      <input id="inp-phrase" type="text" spellcheck="false" data-i18n-ph="id.phrasePh">
+      <button id="btn-import-phrase" data-i18n="id.import">导入</button>
     </div>
     <div class="row">
-      <input id="inp-entropy" type="text" placeholder="导入原始熵：70 个 hex 字符" spellcheck="false">
-      <button id="btn-import-entropy">导入</button>
+      <input id="inp-entropy" type="text" spellcheck="false" data-i18n-ph="id.entropyPh">
+      <button id="btn-import-entropy" data-i18n="id.import">导入</button>
     </div>
-    <div id="identity-out" class="out mono"></div>
+    <div id="identity-out" class="out mono" data-i18n="id.empty">尚未加载身份。</div>
   </section>
 
   <section class="card" id="sec-cert">
-    <h2>2. 证书 / Certificate</h2>
-    <p class="hint">证书 = <code>FIP01CRT || H || Z</code>。先有身份才能创建证书。有效期与元数据都会被 <code>H</code> 覆盖。</p>
+    <h2 data-i18n="cert.title">2. 证书 / Certificate</h2>
+    <p class="hint" data-i18n="cert.hint">证书 = FIP01CRT || H || Z。先有身份才能创建证书。有效期与元数据都会被 H 覆盖。</p>
     <div class="row">
-      <label>生效<input id="inp-nb" type="date"></label>
-      <label>过期<input id="inp-na" type="date"></label>
+      <label><span data-i18n="cert.from">生效</span><input id="inp-nb" type="date"></label>
+      <label><span data-i18n="cert.to">过期</span><input id="inp-na" type="date"></label>
     </div>
     <div id="meta-rows" class="meta-rows"></div>
     <div class="row">
-      <button id="btn-add-meta">+ 添加元数据</button>
-      <button id="btn-create-cert">创建证书</button>
+      <button id="btn-add-meta" data-i18n="cert.addMeta">+ 添加元数据</button>
+      <button id="btn-create-cert" data-i18n="cert.create">创建证书</button>
     </div>
     <div class="row">
-      <input id="inp-import-cert" type="text" placeholder="导入证书：Crockford Base32 或 hex" spellcheck="false">
-      <button id="btn-import-cert">导入</button>
+      <input id="inp-import-cert" type="text" spellcheck="false" data-i18n-ph="cert.importPh">
+      <button id="btn-import-cert" data-i18n="cert.import">导入</button>
     </div>
-    <div id="cert-out" class="out mono"></div>
+    <div id="cert-out" class="out mono" data-i18n="cert.empty">尚未加载证书。</div>
     <div class="row">
-      <button id="btn-export-b32">导出 Base32</button>
-      <button id="btn-download-cert">下载证书字节</button>
-      <button id="btn-save-cert">存入证书库</button>
+      <button id="btn-export-b32" data-i18n="cert.exportB32">导出 Base32</button>
+      <button id="btn-download-cert" data-i18n="cert.download">下载证书字节</button>
+      <button id="btn-save-cert" data-i18n="cert.save">存入证书库</button>
     </div>
     <div id="cert-list"></div>
   </section>
 
   <section class="card" id="sec-sign">
-    <h2>3. 主动签名 / Active signature</h2>
-    <p class="hint">四组 SLH-DSA 对同一输入签名，输出 119,432 字节。浏览器里较慢，请耐心等待。</p>
-    <textarea id="inp-data" rows="3" placeholder="要签名的数据（UTF-8 文本）"></textarea>
+    <h2 data-i18n="sign.title">3. 签名 / Signature</h2>
+    <p class="hint" data-i18n="sign.hint">四组 SLH-DSA 对同一输入签名，输出 119,432 字节。浏览器里约十几秒，请耐心等待。</p>
+    <textarea id="inp-data" rows="3" data-i18n-ph="sign.dataPh"></textarea>
     <div class="row">
-      <button id="btn-sign">签名</button>
-      <button id="btn-download-sig">下载签名包</button>
+      <input id="inp-data-file" type="file">
+      <button id="btn-clear-file" data-i18n="sign.clearFile">清除文件</button>
+    </div>
+    <div id="data-source" class="hint"></div>
+    <div class="row">
+      <button id="btn-sign" data-i18n="sign.sign">签名</button>
+      <button id="btn-download-sig" data-i18n="sign.download">下载签名包</button>
     </div>
     <div id="sign-out" class="out mono"></div>
     <div class="row">
       <input id="inp-verify-pkg" type="file" accept=".bin">
-      <button id="btn-verify">验证签名包</button>
+      <button id="btn-verify" data-i18n="sign.verify">验证签名包</button>
     </div>
     <div id="verify-out" class="out"></div>
   </section>
 
   <section class="card" id="sec-challenge">
-    <h2>4. 挑战响应 / Challenge-response</h2>
-    <p class="hint">验证方给 32 字节 nonce，签名方生成 32 字节 r，双方都不知道对方会选什么。</p>
+    <h2 data-i18n="cha.title">4. 挑战响应 / Challenge-response</h2>
+    <p class="hint" data-i18n="cha.hint">验证方给 32 字节 nonce，签名方生成 32 字节 r，双方都不知道对方会选什么。</p>
     <div class="row">
-      <button id="btn-gen-nonce">生成 nonce</button>
-      <input id="inp-chal-nonce" type="text" placeholder="或粘贴 64 个 hex 字符的 nonce" spellcheck="false">
+      <button id="btn-gen-nonce" data-i18n="cha.genNonce">生成 nonce</button>
+      <input id="inp-chal-nonce" type="text" spellcheck="false" data-i18n-ph="cha.noncePh">
     </div>
     <div class="row">
-      <button id="btn-respond">响应挑战</button>
-      <button id="btn-download-chal">下载响应包</button>
+      <button id="btn-respond" data-i18n="cha.respond">响应挑战</button>
+      <button id="btn-download-chal" data-i18n="cha.download">下载响应包</button>
     </div>
     <div id="chal-out" class="out mono"></div>
     <div class="row">
       <input id="inp-verify-chal" type="file" accept=".bin">
-      <button id="btn-verify-chal">验证响应包</button>
+      <button id="btn-verify-chal" data-i18n="cha.verify">验证响应包</button>
     </div>
     <div id="chal-verify-out" class="out"></div>
   </section>
 
   <section class="card" id="sec-paper">
-    <h2>5. 公钥分发函 / Distribution letter</h2>
-    <p class="hint">由 Rust 编译的 <code>fip1-paper.wasm</code> 渲染，A4 300 DPI，2480 × 3508。</p>
+    <h2 data-i18n="paper.title">5. 公钥分发函 / Distribution letter</h2>
+    <p class="hint" data-i18n="paper.hint">由 Rust 编译的 fip1-paper.wasm 渲染，A4 300 DPI，2480 × 3508。首次使用时才下载该模块。</p>
     <div class="row">
-      <label>语言
+      <label><span data-i18n="paper.lang">语言</span>
         <select id="sel-lang">
-          <option value="0">中英混合 / mixed</option>
-          <option value="1">English</option>
-          <option value="2">中文</option>
+          <option value="0" data-i18n="paper.langMixed">中英混合</option>
+          <option value="1" data-i18n="paper.langEn">English</option>
+          <option value="2" data-i18n="paper.langZh">中文</option>
         </select>
       </label>
-      <button id="btn-paper">生成纸张</button>
-      <a id="link-paper" class="hidden" download="paper.png">下载 PNG</a>
+      <button id="btn-paper" data-i18n="paper.render">生成分发函</button>
+      <a id="link-paper" class="hidden" download="paper.png" data-i18n="paper.download">下载 PNG</a>
     </div>
     <div id="paper-out"></div>
   </section>
 
   <section class="card" id="sec-icons">
-    <h2>6. 公钥哈希图标 / H icons</h2>
-    <p class="hint">H 的前 64 字节和后 64 字节各映射成 8×8 图标阵列，用于纸面与电脑带外比对。图标资产直接引用规范仓库。</p>
-    <div class="row"><button id="btn-icons">显示两幅图标阵列</button></div>
+    <h2 data-i18n="icons.title">6. 公钥哈希图标 / H icons</h2>
+    <p class="hint" data-i18n="icons.hint">H 的前 64 字节和后 64 字节各映射成 8×8 图标阵列，用于纸面与电脑带外比对。图标资产直接引用规范仓库。</p>
+    <div class="row"><button id="btn-icons" data-i18n="icons.show">显示两幅图标阵列</button></div>
     <div id="icons-out" class="icons-wrap"></div>
   </section>
 </main>
 
 <footer class="foot">
-  <p>两组 WebAssembly：核心协议（C）· 纸张渲染（Rust）。全部在本地浏览器中运行，不向服务器发送任何数据。</p>
-  <p class="warn">实验性、未审计，仅用于演示。真实身份必须使用独立的、经过审计的实现。</p>
+  <p data-i18n="foot.local">两组 WebAssembly：核心协议（C）· 纸张渲染（Rust）。全部在本地浏览器中运行，不向服务器发送任何数据。</p>
 </footer>
 
 <script src="wasm/fip1-core.js"></script>

@@ -19,13 +19,19 @@ wasm/fip1-paper.wasm       certificate -> A4 PNG, Rust shell generator (6.0 MB)
 |---|---|
 | Identity | create a random identity; import a 44-word mnemonic; import a 35-byte root secret; reveal either |
 | Certificate | choose validity and metadata; create; import from Base32 or hex; export Base32 or raw bytes; keep a local certificate store |
-| Active signature | sign UTF-8 data; verify a downloaded package against the loaded certificate |
+| Active signature | sign UTF-8 text or a file; verify a downloaded package against the loaded certificate |
 | Challenge response | generate a 32-byte nonce; respond; verify a response package |
-| Distribution letter | render the A4 300 DPI certificate as PNG, in mixed / English / Chinese |
+| Distribution letter | render the A4 300 DPI certificate as PNG, in mixed / English / Chinese (the 6 MB module downloads on first use) |
 | H icons | render the two 8×8 icon grids from the certificate H field |
 
-Signing runs four SLH-DSA-256s signatures (about 14 s in a browser); the paper
-renderer takes about 1.3 s after its 6 MB module is downloaded.
+Signing runs four SLH-DSA-256s signatures (about 11 s in a browser); the paper
+renderer takes about 1 s after its 6 MB module is downloaded.
+
+The page opens with only the 17 KB core module. The distribution-letter module
+is fetched the first time you generate a letter, with a visible progress state.
+
+The interface is bilingual: use the 中文 / EN switch in the header, or link
+directly with `?lang=zh` or `?lang=en`.
 
 ## Files
 

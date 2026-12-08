@@ -35,9 +35,15 @@ body {
 .brand .cn { font-size: 17px; letter-spacing: .04em; }
 .brand .en { display: block; font-size: 10px; letter-spacing: .18em; color: var(--muted); }
 
-.links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; }
-.links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
-.links a:hover { border-bottom-color: var(--ink); }
+.tools { display: flex; gap: 8px; align-items: center; }
+.lang {
+  font: inherit; font-size: 12px; padding: 4px 11px;
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+}
+.lang:hover:not(.active) { border-color: var(--ink); color: var(--ink); background: transparent; }
+.lang.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.home { font-size: 12px; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); margin-left: 10px; }
+.home:hover { border-bottom-color: var(--ink); }
 
 .banner {
   margin: 16px clamp(16px, 4vw, 48px) 0;
@@ -99,6 +105,7 @@ input[type=text], input[type=date], textarea, select {
 }
 textarea { width: 100%; resize: vertical; font-family: var(--mono); font-size: 12px; }
 label { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+label > span { white-space: nowrap; }
 
 .out {
   margin: 10px 0;

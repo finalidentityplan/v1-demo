@@ -82,6 +82,8 @@ const FIP1 = (() => {
     core = await createFIP1Core({ locateFile: (f) => WASM_DIR + f });
   }
 
+  function paperReady() { return paper !== null; }
+
   async function loadPaper() {
     if (paper) return paper;
     const res = await fetch(WASM_DIR + 'fip1-paper.wasm');
@@ -285,7 +287,7 @@ const FIP1 = (() => {
 
   return {
     C, hex, unhex, b32encode, b32decode, enc, dec, statusName,
-    init, loadPaper,
+    init, loadPaper, paperReady,
     identityCreate, identityFromEntropy, identityFromPhrase, destroyIdentity,
     exportPhrase, exportEntropy,
     certCreate, certImport, certExport, certInfo, metadataList, destroyCert,
