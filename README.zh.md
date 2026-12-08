@@ -2,7 +2,7 @@
 
 官网：[finalidentityplan.org](https://finalidentityplan.org)
 
-仓库：https://github.com/finalidentityplan/demo
+仓库：https://github.com/finalidentityplan/v1-demo
 
 这是一个完全在浏览器本地运行的功能演示。它加载两个真正的 WebAssembly 模块：
 核心协议（C11 参考实现）与纸张渲染器（Rust），不向任何服务器发送数据。
@@ -109,7 +109,7 @@ CI 不执行构建，wasm 产物直接提交在仓库里。
 | [v1-shell-cert-spec](https://github.com/finalidentityplan/v1-shell-cert-spec) | Base32 与 Data Matrix 编码 |
 | [v1-shell-icons-spec](https://github.com/finalidentityplan/v1-shell-icons-spec) | H 图标，运行时加载 |
 | [v1-shell-paper-generator](https://github.com/finalidentityplan/v1-shell-paper-generator) | 纸张 wasm 源码 |
-| [homepage](https://github.com/finalidentityplan/homepage) | 官网 |
+| [v1-homepage](https://github.com/finalidentityplan/v1-homepage) | 官网 |
 
 ## 许可证
 

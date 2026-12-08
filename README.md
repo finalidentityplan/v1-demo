@@ -2,7 +2,7 @@
 
 Website: [finalidentityplan.org](https://finalidentityplan.org)
 
-Repository: https://github.com/finalidentityplan/demo
+Repository: https://github.com/finalidentityplan/v1-demo
 
 A fully client-side demo of the Final Identity Plan. It runs the actual core
 protocol and the actual paper renderer in the browser as two WebAssembly
@@ -118,7 +118,7 @@ No build step runs in CI; the wasm modules are committed.
 | [v1-shell-cert-spec](https://github.com/finalidentityplan/v1-shell-cert-spec) | Base32 and Data Matrix encoding |
 | [v1-shell-icons-spec](https://github.com/finalidentityplan/v1-shell-icons-spec) | H icons, loaded at runtime |
 | [v1-shell-paper-generator](https://github.com/finalidentityplan/v1-shell-paper-generator) | paper wasm source |
-| [homepage](https://github.com/finalidentityplan/homepage) | the public site |
+| [v1-homepage](https://github.com/finalidentityplan/v1-homepage) | the public site |
 
 ## License
 
