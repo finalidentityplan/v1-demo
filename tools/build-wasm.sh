@@ -9,7 +9,7 @@
 set -eu
 
 CORE_REPO=${CORE_REPO:-https://github.com/finalidentityplan/v1-core-reference-implementation}
-CORE_REF=${CORE_REF:-903257b4dc06ef6fb245ab9f52b0a17127ea00df}
+CORE_REF=${CORE_REF:-4ee2d4e58891de8a37909d4077a8ae1718c8ff5b}
 PAPER_REPO=${PAPER_REPO:-https://github.com/finalidentityplan/v1-shell-paper-generator}
 PAPER_REF=${PAPER_REF:-bafbedcbee2925b7eb59cdf1f6082ec4a68ca204}
 WORK=${WORK:-.build}
